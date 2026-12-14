@@ -1,0 +1,388 @@
+@use "../../mixins" as *;
+@use "../../variables" as *;
+
+.isso-breadcrumb {
+  background-color: $primary-color;
+  padding-block: $space-2;
+  color: $white-color;
+  font-size: $font-sm;
+
+  &__list {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: $space-2;
+    margin: $space-0;
+    padding: $space-0;
+    list-style: none;
+  }
+
+  &__item a {
+    color: $white-color;
+    transition: $transition-fast;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  &__item.is-current {
+    opacity: 0.9;
+  }
+
+  &__separator {
+    opacity: 0.65;
+  }
+}
+
+.home-page {
+  padding: $space-16 0;
+  background-color: $white-color;
+
+  /* =======================
+   INTRO SECTION
+   ======================= */
+  .isso-intro {
+    padding-bottom: $space-16;
+
+    &__grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: $space-6;
+      align-items: start;
+
+      @include responsive(md) {
+        grid-template-columns: repeat(2, 1fr);
+        gap: $space-10;
+      }
+    }
+
+    &__heading {
+      margin: $space-0 0 $space-3;
+      text-align: start;
+
+      br {
+        display: none;
+
+        @include responsive(md) {
+          display: block;
+        }
+      }
+    }
+
+    &__accent {
+      display: block;
+      width: $space-16;
+      height: 4px;
+      background-color: $primary-dark;
+    }
+
+    &__copy-col {
+      display: flex;
+      flex-direction: column;
+      gap: $space-4;
+      max-width: 44rem;
+    }
+
+    &__text {
+      margin: $space-0;
+      color: $gray-color;
+      font-size: $font-base;
+      line-height: $line-relaxed;
+    }
+  }
+
+  /* =======================
+   ACTION TABS & CONTACT PANEL
+   ======================= */
+  .isso-quick-links {
+    margin-bottom: $space-12;
+
+    &__inner {
+      border: 2px solid #cedbec;
+    }
+  }
+
+  .isso-action-bar {
+    background-color: $white-color;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-4;
+    @include responsive(md) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .isso-action-tab {
+    @include flex-center;
+    justify-content: space-between;
+    width: 100%;
+    padding: $space-4 $space-5;
+    border: 0;
+    text-align: left;
+    cursor: pointer;
+    transition: $transition-base;
+
+    &__content {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    &__title {
+      color: #46587b;
+      font-size: $font-base;
+      font-weight: $font-bold;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    &__subtitle {
+      font-size: $font-base;
+    }
+
+    &__icon {
+      filter: brightness(0) saturate(100%) invert(81%) sepia(55%)
+        saturate(7144%) hue-rotate(153deg) brightness(95%) contrast(79%);
+      @include size($space-5);
+      object-fit: contain;
+      &__chevron {
+        filter: none;
+      }
+    }
+
+    &--primary {
+      background-color: $primary-color;
+      .isso-action-tab__title {
+        color: $white-color;
+      }
+
+      .isso-action-tab__subtitle {
+        color: rgba($white-color, 0.85);
+      }
+
+      &:hover {
+        background-color: $secondary-color;
+      }
+    }
+
+    &--muted {
+      background-color: $isso-tab-muted;
+      color: $gray-dark;
+
+      .isso-action-tab__subtitle {
+        color: $gray-color;
+      }
+
+      &:hover {
+        background-color: darken($isso-tab-muted, 5%);
+      }
+    }
+  }
+
+  .isso-contact-panel {
+    display: none;
+    background-color: transparent;
+    padding: $space-4;
+
+    @include responsive(md) {
+      padding: $space-5 $space-6;
+    }
+
+    &.is-open {
+      display: block;
+    }
+  }
+
+  .isso-contact-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-6;
+
+    @include responsive(sm) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include responsive(lg) {
+      grid-template-columns: repeat(4, 1fr);
+      gap: $space-4;
+    }
+  }
+
+  .isso-contact-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    &:first-child {
+      border-inline-start: 0;
+      padding-inline-start: 0;
+    }
+
+    @include responsive(lg) {
+      &:first-child {
+        border-inline-start: 0;
+        padding-inline-start: 0;
+      }
+
+      &:not(:first-child) {
+        border-inline-start: 1px solid $black-color;
+
+        padding-inline-start: $space-5;
+      }
+    }
+
+    &__icon {
+      @include size($space-6);
+      object-fit: contain;
+      margin-bottom: $space-3;
+    }
+
+    &__title {
+      margin: $space-0 0 2px;
+      color: $gray-dark;
+      font-size: $font-sm;
+      font-weight: $font-bold;
+      line-height: 1.4;
+    }
+
+    &__link {
+      color: $isso-teal;
+      font-size: $font-sm;
+      word-break: break-word;
+
+      &:hover {
+        color: $isso-teal;
+        text-decoration: underline;
+      }
+    }
+  }
+
+  /* =======================
+   OUR SERVICES SECTION
+   ======================= */
+  .isso-services {
+    &__heading {
+      margin: $space-0 0 $space-5;
+      text-align: left;
+    }
+
+    &__grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: $space-6;
+
+      @include responsive(md) {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  }
+
+  .isso-service-card {
+    display: flex;
+    flex-direction: column;
+    background-color: $white-color;
+
+    &__media {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+    }
+
+    &__img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      transition: transform 0.35s ease;
+    }
+
+    &:hover &__img {
+      transform: scale(1.03);
+    }
+
+    &__body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: $space-6;
+      margin-top: 0.2rem;
+
+      @include responsive(md) {
+        padding: $space-8;
+      }
+
+      &--light {
+        background-color: $isso-surface-gray;
+        color: $gray-dark;
+
+        .isso-service-card__desc {
+          color: $gray-color;
+        }
+      }
+
+      &--teal {
+        background-color: $isso-teal;
+        color: $white-color;
+
+        .isso-service-card__desc {
+          color: rgba($white-color, 0.92);
+        }
+      }
+    }
+
+    &__title {
+      margin: $space-0 0 $space-3;
+      font-size: $font-lg;
+      font-weight: $font-bold;
+      line-height: $line-tight;
+    }
+
+    &__desc {
+      margin: $space-0 0 $space-6;
+      font-size: $font-base;
+      line-height: $line-relaxed;
+      max-width: 34rem;
+    }
+  }
+
+  .isso-btn {
+    @include flex-center;
+    gap: $space-4;
+    margin-top: auto;
+    padding: $space-3 $space-5;
+    span {
+      font-weight: $font-regular;
+      font-size: $font-sm;
+    }
+    text-transform: uppercase;
+    transition: $transition-base;
+
+    .arrow {
+      filter: brightness(0) saturate(100%) invert(81%) sepia(55%)
+        saturate(7144%) hue-rotate(153deg) brightness(95%) contrast(79%);
+      @include size($space-3);
+      object-fit: contain;
+    }
+
+    &--navy {
+      background-color: #052149;
+      color: $white-color;
+
+      &:hover {
+        background-color: $primary-color;
+      }
+    }
+
+    &--outline-white {
+      background-color: #dee5ee;
+      color: $isso-teal;
+
+      &:hover {
+        background-color: $white-color;
+        color: $isso-teal;
+      }
+    }
+  }
+}

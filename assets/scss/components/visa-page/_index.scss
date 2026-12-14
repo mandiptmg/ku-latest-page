@@ -1,0 +1,109 @@
+@use "../../mixins" as *;
+@use "../../variables" as *;
+
+.visa-page {
+  padding: $space-16 0;
+  background-color: $white-color;
+
+  p {
+    color: rgba($primary-dark, 0.7);
+  }
+
+  // --- Header Section ---
+  .intro-section {
+    .description {
+      margin: 0 !important;
+      font-size: $font-base !important;
+      line-height: $line-relaxed;
+      color: rgba($primary-dark, 0.7);
+      font-weight: $font-regular;
+    }
+  }
+
+  // --- Features Grid ---
+  .features-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-4;
+    margin: $space-12 0;
+
+    @include responsive(md) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include responsive(lg) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .feature-card {
+      background-color: rgba($secondary-color, 0.1);
+      padding: $space-8 $space-6;
+      text-align: left;
+      transition: $transition-base;
+      cursor: pointer;
+
+      &:hover {
+        background-color: rgba($secondary-color, 0.2);
+        transform: translateY(-3px);
+      }
+
+      .icon {
+        @include size(100%);
+        @include max-size(40px);
+        color: $primary-color;
+      }
+
+      .feature-label {
+        margin-top: $space-4;
+
+        display: block;
+        font-weight: $font-bold;
+        color: #5187cd;
+        font-size: $font-base;
+        // @include responsive(md) {
+        //   font-size: $font-base;
+        // }
+        // @include responsive(lg) {
+        //   font-size: $font-lg;
+        // }
+      }
+    }
+  }
+
+  // --- Contact Section ---
+  .contact-section {
+    @include flex-center;
+    gap: $space-4;
+    .contact-btn {
+      background-color: $secondary-color;
+      color: $white-color;
+      padding: $space-5 $space-6;
+      border-radius: $radius-md;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: $space-4;
+      font-weight: $font-bold;
+      transition: $transition-base;
+
+      font-size: $font-sm;
+      @include responsive(md) {
+        font-size: $font-base;
+      }
+      @include responsive(lg) {
+        font-size: $font-lg;
+      }
+
+      &:hover {
+        background-color: rgba($secondary-color, 0.7);
+        .email-icon {
+          transform: translateX(-5px);
+        }
+      }
+
+      .email-icon {
+        transition: transform 0.3s ease;
+      }
+    }
+  }
+}
