@@ -48,7 +48,7 @@
 
 
   <!-- visa-page -->
-  <section class="visa-page">
+  <main class="visa-page">
     <div class="container">
 
       <!-- Header Section -->
@@ -103,7 +103,7 @@
 
 
     </div>
-  </section>
+  </main>
 
 
 

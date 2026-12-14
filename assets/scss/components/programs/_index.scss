@@ -1,0 +1,7 @@
+@use "../../mixins" as *;
+@use "../../variables" as *;
+
+.program-page {
+  padding: $space-16 0;
+  background-color: $white-color;
+}

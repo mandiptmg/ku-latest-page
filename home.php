@@ -45,7 +45,7 @@
   <nav class="isso-breadcrumb" aria-label="Breadcrumb">
     <div class="container">
       <ol class="isso-breadcrumb__list">
-        <li class="isso-breadcrumb__item"><a href="/home">Home</a></li>
+        <li class="isso-breadcrumb__item"><a href="/home.php">Home</a></li>
         <li class="isso-breadcrumb__separator" aria-hidden="true">|</li>
         <li class="isso-breadcrumb__item is-current" aria-current="page">
           International Student Services

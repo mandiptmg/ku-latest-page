@@ -275,7 +275,7 @@
                                 <li id="menu-item-62500" class="innermenu menu-item menu-item-type-post_type menu-item-object-page  current-menu-parent current_page_parent current_page_ancestor menu-item-has-children menu-item-62500"><a style="padding: 0  5rem;" href="../home.php">Home</a>
 
                                 </li>
-                                <li id="menu-item-34178" class="innermenu menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-34178"><a style="padding: 0  5rem;" title="Programs" href="https://www.ku.ac.ae/programs">Programs</a>
+                                <li id="menu-item-34178" class="innermenu menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-34178"><a style="padding: 0  5rem;" title="Programs" href="../programs.php">Programs</a>
 
                                 </li>
                                 <li id="menu-item-27" class="innermenu menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-27"><a style="padding: 0  5rem;" title="Visa & Residency" href="../visa_&_residence.php">Visa & Residency</a>
