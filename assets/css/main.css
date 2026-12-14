@@ -518,6 +518,322 @@
   color: #1ba7c7;
 }
 
+.programs-page {
+  padding: 4rem 0;
+  background-color: #ffffff;
+}
+.programs-page .exchange-tabs {
+  width: 100%;
+  color: #333;
+}
+.programs-page {
+  /* Main Dual Tabs */
+}
+.programs-page .main-tabs {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  margin-bottom: 28px;
+}
+@media (min-width: 45rem) {
+  .programs-page .main-tabs {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+}
+.programs-page .main-tab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  padding: 2rem 2.5rem;
+  text-align: left;
+  cursor: pointer;
+  background-color: #ecedf4;
+  color: #666666;
+  border-radius: 0.125rem;
+  transition: all 0.3s ease;
+}
+.programs-page .main-tab__title {
+  display: block;
+  color: #666666;
+  transition: all 0.3s ease;
+}
+.programs-page .main-tab__subtitle {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.875rem;
+  color: #9ca3af;
+  transition: all 0.3s ease;
+}
+.programs-page .main-tab__icon {
+  object-fit: contain;
+  filter: brightness(0) saturate(100%) invert(75%) sepia(21%) saturate(158%) hue-rotate(179deg) brightness(84%) contrast(85%);
+}
+.programs-page .main-tab:hover {
+  background-color: #cedbec;
+}
+.programs-page .main-tab:focus-visible {
+  outline: 2px solid #004eaa;
+  outline-offset: 2px;
+}
+.programs-page .main-tab.is-active {
+  background-color: #004eaa;
+  color: #ffffff;
+}
+.programs-page .main-tab.is-active .main-tab__title,
+.programs-page .main-tab.is-active .main-tab__subtitle {
+  color: #ffffff;
+}
+.programs-page .main-tab.is-active .main-tab__icon {
+  filter: brightness(0) saturate(100%) invert(100%) sepia(2%) saturate(7471%) hue-rotate(147deg) brightness(115%) contrast(103%);
+}
+.programs-page .main-tab.is-active .main-tab__subtitle {
+  opacity: 0.9;
+}
+.programs-page .main-panel {
+  display: none;
+}
+.programs-page .main-panel.is-active {
+  display: block;
+}
+.programs-page {
+  /* Sub-tabs Bar */
+}
+.programs-page .sub-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 3rem;
+  border-bottom: 1px solid #004eaa;
+  margin-bottom: 28px;
+}
+.programs-page .sub-tabs__divider {
+  color: #000000;
+  user-select: none;
+}
+.programs-page .sub-tab {
+  position: relative;
+  padding: 0.5rem 0 0.75rem;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #666666;
+  cursor: pointer;
+  background: transparent;
+  transition: all 0.15s ease-in-out;
+}
+.programs-page .sub-tab:hover {
+  color: #004eaa;
+}
+.programs-page .sub-tab:focus-visible {
+  outline: 2px solid #004eaa;
+  outline-offset: 2px;
+}
+.programs-page .sub-tab.is-active {
+  color: #004eaa;
+  font-weight: 600;
+}
+.programs-page .sub-tab.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 3px;
+  background-color: #004eaa;
+}
+.programs-page .sub-panel {
+  display: none;
+}
+.programs-page .sub-panel.is-active {
+  display: block;
+}
+.programs-page {
+  /* Content Blocks */
+}
+.programs-page .info-block {
+  margin-bottom: 28px;
+}
+.programs-page .info-block__title {
+  margin-bottom: 0.25rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: rgba(32, 89, 168, 0.6);
+}
+.programs-page .info-block__desc {
+  margin-bottom: 0.5rem;
+  line-height: 1.5;
+  color: #666666;
+}
+.programs-page .info-block__desc a {
+  color: #000000;
+  text-decoration: none;
+}
+.programs-page .info-block__desc a:hover {
+  text-decoration: underline;
+}
+.programs-page .info-block__meta {
+  margin-bottom: 0.25rem;
+  line-height: 1.5;
+  color: #666666;
+}
+.programs-page .info-block__meta strong {
+  color: #000000;
+  font-weight: 600;
+}
+.programs-page {
+  /* Pill / Contact Banner */
+}
+.programs-page .contact-banner {
+  margin-top: 28px;
+  padding: 1rem 1.25rem;
+  text-align: center;
+  font-size: 1rem;
+  color: #666666;
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 9999px;
+}
+.programs-page .contact-banner a {
+  color: #000000;
+  font-weight: 600;
+}
+.programs-page .contact-banner a:hover {
+  text-decoration: underline;
+}
+.programs-page {
+  /* Pre-arrival / Resource Cards */
+}
+.programs-page .resource-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+@media (min-width: 33.75rem) {
+  .programs-page .resource-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 60rem) {
+  .programs-page .resource-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+.programs-page .resource-card {
+  display: grid;
+  place-items: center;
+  min-height: 54px;
+  padding: 0.75rem 1rem;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #000000;
+  background-color: rgba(32, 89, 168, 0.1);
+  transition: all 0.15s ease-in-out;
+}
+.programs-page .resource-card:hover {
+  background-color: rgba(32, 89, 168, 0.2);
+}
+.programs-page {
+  /* Course Catalog Cards */
+}
+.programs-page .catalog-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+@media (min-width: 45rem) {
+  .programs-page .catalog-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+.programs-page .catalog-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff;
+  border-radius: 0.125rem;
+  transition: all 0.15s ease-in-out;
+}
+.programs-page .catalog-card--primary {
+  background-color: #004eaa;
+}
+.programs-page .catalog-card--primary:hover {
+  background-color: #2059a8;
+}
+.programs-page .catalog-card--dark {
+  background-color: #001b48;
+}
+.programs-page .catalog-card--dark:hover {
+  background-color: #113560;
+}
+.programs-page .catalog-card__icon {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.programs-page .abroad-lead {
+  margin-bottom: 1.25rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #666666;
+}
+.programs-page .abroad-benefits {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+@media (min-width: 45rem) {
+  .programs-page .abroad-benefits {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.programs-page .benefit-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  padding: 1.25rem 28px;
+  background-color: rgba(32, 89, 168, 0.1);
+  transition: all 0.15s ease-in-out;
+}
+.programs-page .benefit-card:hover {
+  background-color: rgba(32, 89, 168, 0.2);
+}
+.programs-page .benefit-card__title {
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #000000;
+}
+.programs-page .benefit-card__desc {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #666666;
+}
+.programs-page .benefit-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #2059a8;
+}
+.programs-page .benefit-card__link-icon {
+  width: 12px;
+  height: 12px;
+  object-fit: contain;
+  filter: brightness(0) saturate(100%) invert(27%) sepia(24%) saturate(4598%) hue-rotate(198deg) brightness(92%) contrast(86%);
+}
+.programs-page .benefit-card__link:hover {
+  color: #2059a8;
+  text-decoration: underline;
+}
+
 .button-shape {
   display: flex;
   align-items: center;

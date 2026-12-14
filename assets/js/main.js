@@ -1,4 +1,3 @@
-
 $(function () {
   "use strict";
 
@@ -6,37 +5,58 @@ $(function () {
      1. MOBILE MENU
   ======================================== */
 
+  const $body = $("body");
   const $mobileMenu = $("#mobileMenu");
   const $menuToggle = $("#menuToggle");
   const $closeMenu = $("#closeMenu");
 
+  const BREAKPOINT = 960;
+
   function openMenu() {
+    if (!$mobileMenu.length) return;
+
     $mobileMenu.addClass("active");
-    $("body").addClass("menu-open");
+    $body.addClass("menu-open");
+
     $menuToggle.attr("aria-expanded", "true");
   }
 
   function closeMenu() {
+    if (!$mobileMenu.length) return;
+
     $mobileMenu.removeClass("active");
-    $("body").removeClass("menu-open");
+    $body.removeClass("menu-open");
+
     $menuToggle.attr("aria-expanded", "false");
   }
 
   $menuToggle.on("click", openMenu);
   $closeMenu.on("click", closeMenu);
 
+  // Close menu when clicking outside the menu content
   $mobileMenu.on("click", function (e) {
-    if (e.target === this) closeMenu();
-  });
-
-  $mobileMenu.on("click", "a", closeMenu);
-
-  $(window).on("resize", function () {
-    if (window.innerWidth > 960) {
+    if (e.target === this) {
       closeMenu();
     }
   });
 
+  // Close menu after clicking a navigation link
+  $mobileMenu.on("click", "a", closeMenu);
+
+  // Close menu using Escape key
+  $(document).on("keydown", function (e) {
+    if (e.key === "Escape" && $mobileMenu.hasClass("active")) {
+      closeMenu();
+      $menuToggle.trigger("focus");
+    }
+  });
+
+  // Close menu when switching to desktop
+  $(window).on("resize", function () {
+    if (window.innerWidth > BREAKPOINT) {
+      closeMenu();
+    }
+  });
 
   /* ========================================
      2. SCROLL ANIMATIONS
@@ -48,16 +68,17 @@ $(function () {
     const animationObserver = new IntersectionObserver(
       (entries, observer) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("in-view");
-            observer.unobserve(entry.target);
-          }
+          if (!entry.isIntersecting) return;
+
+          entry.target.classList.add("in-view");
+
+          observer.unobserve(entry.target);
         });
       },
       {
         threshold: 0.1,
         rootMargin: "0px 0px -30px 0px",
-      }
+      },
     );
 
     animatedElements.forEach((element) => {
@@ -69,46 +90,51 @@ $(function () {
     });
   }
 
-
   /* ========================================
      3. HEADER LOGO SWITCH
   ======================================== */
 
-  const $nav = $("#navbar");
+  const $navbar = $("#navbar");
+
   const heroLogo = document.getElementById("hero_logo");
   const headerLogo = document.getElementById("header_logo");
 
-  if (heroLogo && headerLogo && $nav.length) {
+  if (heroLogo && headerLogo && $navbar.length) {
     let ticking = false;
 
     function updateLogo() {
-      const navHeight = $nav.outerHeight() || 0;
-      const logoTop = heroLogo.getBoundingClientRect().top;
+      const navbarHeight = $navbar.outerHeight() || 0;
 
-      const isScrolled = logoTop <= navHeight + 20;
+      const heroLogoTop = heroLogo.getBoundingClientRect().top;
+
+      const isScrolled = heroLogoTop <= navbarHeight + 20;
 
       heroLogo.classList.toggle("visible", !isScrolled);
+
       headerLogo.classList.toggle("visible", isScrolled);
 
       ticking = false;
     }
 
     function requestLogoUpdate() {
-      if (!ticking) {
-        requestAnimationFrame(updateLogo);
-        ticking = true;
-      }
+      if (ticking) return;
+
+      ticking = true;
+
+      requestAnimationFrame(updateLogo);
     }
 
+    // Initial state
     updateLogo();
 
+    // Update on scroll
     window.addEventListener("scroll", requestLogoUpdate, {
       passive: true,
     });
 
+    // Update on resize
     window.addEventListener("resize", requestLogoUpdate);
   }
-
 
   /* ========================================
      4. SMOOTH SCROLL
@@ -117,30 +143,47 @@ $(function () {
   const SCROLL_OFFSET = 100;
   const SCROLL_DURATION = 400;
 
+  const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  );
+
   function smoothScrollTo(target) {
     const $target = $(target);
 
     if (!$target.length) return;
 
+    const navbarHeight = $navbar.outerHeight() || 0;
+
+    const scrollOffset = Math.max(SCROLL_OFFSET, navbarHeight);
+
+    const scrollPosition = $target.offset().top - scrollOffset;
+
     $("html, body")
       .stop(true)
       .animate(
         {
-          scrollTop: $target.offset().top - SCROLL_OFFSET,
+          scrollTop: Math.max(0, scrollPosition),
         },
-        SCROLL_DURATION
+        prefersReducedMotion.matches ? 0 : SCROLL_DURATION,
       );
   }
 
-  // Anchor navigation
+  // Handle anchor navigation
   $(document).on("click", "a[href^='#']", function (e) {
     const target = this.hash;
 
     if (!target || target === "#") return;
 
-    const $target = $(target);
+    // Ignore invalid selectors
+    let targetElement;
 
-    if (!$target.length) return;
+    try {
+      targetElement = document.querySelector(target);
+    } catch {
+      return;
+    }
+
+    if (!targetElement) return;
 
     e.preventDefault();
 
@@ -152,203 +195,155 @@ $(function () {
   });
 
   // Handle direct URL hash navigation
-  $(window).on("load", function () {
+  function handleInitialHash() {
     const hash = window.location.hash;
 
-    if (hash && document.querySelector(hash)) {
-      setTimeout(() => {
-        smoothScrollTo(hash);
-      }, 300);
-    }
-  });
+    if (!hash) return;
 
+    let targetElement;
 
-  /* ========================================
-     5. VIDEO MODAL
-  ======================================== */
-
-  const modal = document.getElementById("video-modal");
-  const iframe = document.getElementById("video-iframe");
-  const openBtn = document.getElementById("open-video");
-  const closeBtn = document.getElementById("close-modal");
-
-  const VIDEO_URL =
-    "https://www.youtube.com/embed/ielIR9ejj40?autoplay=1";
-
-  function openModal(e) {
-    e.preventDefault();
-
-    if (!modal || !iframe) return;
-
-    modal.classList.add("active");
-    modal.setAttribute("aria-hidden", "false");
-
-    iframe.src = VIDEO_URL;
-
-    document.body.classList.add("modal-open");
-
-    closeBtn?.focus();
-  }
-
-  function closeModal() {
-    if (!modal || !iframe) return;
-
-    modal.classList.remove("active");
-    modal.setAttribute("aria-hidden", "true");
-
-    // Stop video playback
-    iframe.src = "";
-
-    document.body.classList.remove("modal-open");
-
-    openBtn?.focus();
-  }
-
-  openBtn?.addEventListener("click", openModal);
-  closeBtn?.addEventListener("click", closeModal);
-
-  modal?.addEventListener("click", (e) => {
-    if (e.target === modal) {
-      closeModal();
-    }
-  });
-
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && modal?.classList.contains("active")) {
-      closeModal();
-    }
-  });
-
-
-    /* ========================================
-     6. ADMISSIONS TIMELINE
-     LEFT / RIGHT ARROW NAVIGATION
-     DYNAMIC CONNECTING LINE
-  ======================================== */
-
-  document.querySelectorAll(".admissions-timeline").forEach((section) => {
-    const track = section.querySelector(".timeline-track");
-
-    const items = Array.from(
-      section.querySelectorAll(".timeline-item")
-    );
-
-    const prevBtn = section.querySelector(".timeline-arrow.prev");
-    const nextBtn = section.querySelector(".timeline-arrow.next");
-
-    if (!track || !items.length || !prevBtn || !nextBtn) {
+    try {
+      targetElement = document.querySelector(hash);
+    } catch {
       return;
     }
 
-    let currentIndex = 0;
+    if (!targetElement) return;
 
-    // Set total timeline items dynamically
-    track.style.setProperty("--total-items", items.length);
+    requestAnimationFrame(() => {
+      smoothScrollTo(hash);
+    });
+  }
 
-    // Get visible items from CSS
-    function getVisibleItems() {
-      const value = getComputedStyle(track)
-        .getPropertyValue("--visible-items")
-        .trim();
+  handleInitialHash();
 
-      return Math.max(1, parseInt(value, 10) || 1);
-    }
+  /* ========================================
+     5. EXCHANGE NESTED TABS
+  ======================================== */
 
-    // Calculate maximum navigation index
-    function getMaxIndex() {
-      return Math.max(0, items.length - getVisibleItems());
-    }
+  const exchangeContainers = document.querySelectorAll(".exchange-tabs");
 
-    // Update connecting line
-    function updateTimelineLine() {
-      const firstItem = items[0];
-      const lastItem = items[items.length - 1];
+  /**
+   * Initialize reusable accessible tabs.
+   *
+   * @param {HTMLElement} container
+   * @param {string} tabSelector
+   * @param {string} panelSelector
+   * @param {string} tabAttribute
+   * @param {string} panelAttribute
+   */
 
-      if (!firstItem || !lastItem) return;
+  function initializeTabs(
+    container,
+    tabSelector,
+    panelSelector,
+    tabAttribute,
+    panelAttribute,
+  ) {
+    const tabs = Array.from(container.querySelectorAll(tabSelector));
 
-      const firstCenter =
-        firstItem.offsetLeft + firstItem.offsetWidth / 2;
+    const panels = Array.from(container.querySelectorAll(panelSelector));
 
-      const lastCenter =
-        lastItem.offsetLeft + lastItem.offsetWidth / 2;
+    if (!tabs.length || !panels.length) return;
 
-      // Dynamic line positioning
-      track.style.setProperty(
-        "--line-left",
-        `${firstCenter}px`
+    function activateTab(targetKey, moveFocus = false) {
+      const selectedTab = tabs.find(
+        (tab) => tab.dataset[tabAttribute] === targetKey,
       );
 
-      track.style.setProperty(
-        "--line-width",
-        `${lastCenter - firstCenter}px`
-      );
-    }
+      if (!selectedTab) return;
 
-    // Update timeline position and arrows
-    function updateTimeline() {
-      const maxIndex = getMaxIndex();
+      // Update tabs
+      tabs.forEach((tab) => {
+        const isSelected = tab === selectedTab;
 
-      currentIndex = Math.min(
-        Math.max(currentIndex, 0),
-        maxIndex
-      );
+        tab.classList.toggle("is-active", isSelected);
 
-      const activeItem = items[currentIndex];
+        tab.setAttribute("aria-selected", String(isSelected));
 
-      track.style.transform =
-        `translate3d(-${activeItem.offsetLeft}px, 0, 0)`;
+        tab.setAttribute("tabindex", isSelected ? "0" : "-1");
 
-      prevBtn.disabled = currentIndex === 0;
-      nextBtn.disabled = currentIndex >= maxIndex;
-
-      // Accessibility
-      prevBtn.setAttribute(
-        "aria-label",
-        "Previous timeline milestone"
-      );
-
-      nextBtn.setAttribute(
-        "aria-label",
-        "Next timeline milestone"
-      );
-
-      updateTimelineLine();
-    }
-
-    // Navigate next
-    function nextSlide() {
-      if (currentIndex < getMaxIndex()) {
-        currentIndex++;
-        updateTimeline();
-      }
-    }
-
-    // Navigate previous
-    function prevSlide() {
-      if (currentIndex > 0) {
-        currentIndex--;
-        updateTimeline();
-      }
-    }
-
-    // Event listeners
-    nextBtn.addEventListener("click", nextSlide);
-    prevBtn.addEventListener("click", prevSlide);
-
-    // Responsive update
-    window.addEventListener("resize", updateTimeline);
-
-    // Recalculate after layout changes
-    if ("ResizeObserver" in window) {
-      const resizeObserver = new ResizeObserver(() => {
-        updateTimeline();
+        if (isSelected && moveFocus) {
+          tab.focus();
+        }
       });
 
-      resizeObserver.observe(track);
+      // Update panels
+      panels.forEach((panel) => {
+        const isActive = panel.dataset[panelAttribute] === targetKey;
+
+        panel.classList.toggle("is-active", isActive);
+
+        panel.hidden = !isActive;
+      });
     }
 
-    // Initial position
-    updateTimeline();
-  });
+    // Tab click and keyboard navigation
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => {
+        activateTab(tab.dataset[tabAttribute]);
+      });
 
+      tab.addEventListener("keydown", (e) => {
+        let nextIndex = index;
+
+        switch (e.key) {
+          case "ArrowRight":
+            nextIndex = (index + 1) % tabs.length;
+            break;
+
+          case "ArrowLeft":
+            nextIndex = (index - 1 + tabs.length) % tabs.length;
+            break;
+
+          case "Home":
+            nextIndex = 0;
+            break;
+
+          case "End":
+            nextIndex = tabs.length - 1;
+            break;
+
+          default:
+            return;
+        }
+
+        e.preventDefault();
+
+        activateTab(tabs[nextIndex].dataset[tabAttribute], true);
+      });
+    });
+
+    // Initialize using existing active tab or first tab
+    const initialTab =
+      tabs.find((tab) => tab.classList.contains("is-active")) || tabs[0];
+
+    activateTab(initialTab.dataset[tabAttribute]);
+  }
+
+  /* ========================================
+     6. INITIALIZE MAIN AND SUB TABS
+  ======================================== */
+
+  exchangeContainers.forEach((container) => {
+    // Main tabs
+    initializeTabs(
+      container,
+      "[data-main-tab]",
+      "[data-main-panel]",
+      "mainTab",
+      "mainPanel",
+    );
+
+    // Nested sub-tabs
+    container.querySelectorAll("[data-main-panel]").forEach((mainPanel) => {
+      initializeTabs(
+        mainPanel,
+        "[data-sub-tab]",
+        "[data-sub-panel]",
+        "subTab",
+        "subPanel",
+      );
+    });
+  });
 });

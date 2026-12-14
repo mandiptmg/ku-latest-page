@@ -1,0 +1,350 @@
+@use "../../mixins" as *;
+@use "../../variables" as *;
+
+.programs-page {
+  padding: $space-16 0;
+  background-color: $white-color;
+
+  .exchange-tabs {
+    width: 100%;
+    color: $text-color;
+  }
+
+  /* Main Dual Tabs */
+  .main-tabs {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-3;
+    margin-bottom: $space-6;
+
+    @include responsive(md) {
+      grid-template-columns: repeat(2, 1fr);
+      gap: $space-4;
+    }
+  }
+
+  .main-tab {
+    @include flex-center;
+    justify-content: space-between;
+    gap: $space-4;
+    width: 100%;
+    padding: $space-8 $space-10;
+    text-align: left;
+    cursor: pointer;
+    background-color: $bg-muted;
+    color: $gray-color;
+    border-radius: $radius-xs;
+    transition: $transition-base;
+
+    &__title {
+      display: block;
+      color: $gray-color;
+      transition: $transition-base;
+    }
+
+    &__subtitle {
+      display: block;
+      margin-top: 2px;
+      font-size: $font-sm;
+      color: $gray-light;
+      transition: $transition-base;
+    }
+
+    &__icon {
+      object-fit: contain;
+      filter: brightness(0) saturate(100%) invert(75%) sepia(21%) saturate(158%)
+        hue-rotate(179deg) brightness(84%) contrast(85%);
+    }
+
+    &:hover {
+      background-color: $isso-tab-muted;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $primary-color;
+      outline-offset: 2px;
+    }
+
+    &.is-active {
+      background-color: $primary-color;
+      color: $white-color;
+
+      .main-tab__title,
+      .main-tab__subtitle {
+        color: $white-color;
+      }
+      .main-tab__icon {
+        @include white-filter;
+      }
+      .main-tab__subtitle {
+        opacity: 0.9;
+      }
+    }
+  }
+
+  .main-panel {
+    display: none;
+
+    &.is-active {
+      display: block;
+    }
+  }
+
+  /* Sub-tabs Bar */
+  .sub-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: $space-2 $space-12;
+    border-bottom: 1px solid $primary-color;
+    margin-bottom: $space-6;
+
+    &__divider {
+      color: $black-color;
+      user-select: none;
+    }
+  }
+
+  .sub-tab {
+    position: relative;
+    padding: $space-2 0 $space-3;
+    font-size: $font-base;
+    font-weight: $font-medium;
+    color: $gray-color;
+    cursor: pointer;
+    background: transparent;
+    transition: $transition-fast;
+
+    &:hover {
+      color: $primary-color;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $primary-color;
+      outline-offset: 2px;
+    }
+
+    &.is-active {
+      color: $primary-color;
+      font-weight: $font-semibold;
+
+      &::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -1px;
+        height: 3px;
+        background-color: $primary-color;
+      }
+    }
+  }
+
+  .sub-panel {
+    display: none;
+
+    &.is-active {
+      display: block;
+    }
+  }
+
+  /* Content Blocks */
+  .info-block {
+    margin-bottom: $space-6;
+
+    &__title {
+      margin-bottom: $space-1;
+      font-size: $font-base;
+      font-weight: $font-bold;
+      color: rgba($secondary-color, 0.6);
+    }
+
+    &__desc {
+      margin-bottom: $space-2;
+      line-height: $line-normal;
+      color: $gray-color;
+
+      a {
+        color: $black-color;
+        text-decoration: none;
+
+        &:hover {
+          text-decoration: underline;
+        }
+      }
+    }
+
+    &__meta {
+      margin-bottom: $space-1;
+      line-height: $line-normal;
+      color: $gray-color;
+
+      strong {
+        color: $black-color;
+        font-weight: $font-semibold;
+      }
+    }
+  }
+
+  /* Pill / Contact Banner */
+  .contact-banner {
+    margin-top: $space-6;
+    padding: $space-4 $space-5;
+    text-align: center;
+    font-size: $font-base;
+    color: $gray-color;
+    background-color: $white-color;
+    border: 1px solid $gray-lighter;
+    border-radius: $radius-full;
+
+    a {
+      color: $black-color;
+      font-weight: $font-semibold;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  /* Pre-arrival / Resource Cards */
+  .resource-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-3;
+
+    @include responsive(sm) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include responsive(lg) {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .resource-card {
+    @include grid-center;
+    min-height: 54px;
+    padding: $space-3 $space-4;
+    text-align: center;
+    font-size: $font-base;
+    font-weight: $font-medium;
+    color: $black-color;
+    background-color: rgba($secondary-color, 0.1);
+    transition: $transition-fast;
+
+    &:hover {
+      background-color: rgba($secondary-color, 0.2);
+    }
+  }
+
+  /* Course Catalog Cards */
+  .catalog-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-4;
+
+    @include responsive(md) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .catalog-card {
+    @include flex-center;
+    justify-content: space-between;
+    padding: $space-4 $space-5;
+    font-size: $font-base;
+    font-weight: $font-semibold;
+    color: $white-color;
+    border-radius: $radius-xs;
+    transition: $transition-fast;
+
+    &--primary {
+      background-color: $primary-color;
+
+      &:hover {
+        background-color: $secondary-color;
+      }
+    }
+
+    &--dark {
+      background-color: $primary-dark;
+
+      &:hover {
+        background-color: $bg-stat1;
+      }
+    }
+
+    &__icon {
+      @include flex-center;
+      flex-shrink: 0;
+    }
+  }
+
+  .abroad-lead {
+    margin-bottom: $space-5;
+    font-size: $font-base;
+    line-height: $line-normal;
+    color: $gray-color;
+  }
+
+  .abroad-benefits {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-4;
+
+    @include responsive(md) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .benefit-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    padding: $space-5 $space-6;
+    background-color: rgba($secondary-color, 0.1);
+    transition: $transition-fast;
+
+    &:hover {
+      background-color: rgba($secondary-color, 0.2);
+    }
+
+    &__title {
+      margin-bottom: $space-2;
+      font-size: $font-base;
+      font-weight: $font-bold;
+      color: $black-color;
+    }
+
+    &__desc {
+      font-size: $font-base;
+      line-height: $line-normal;
+      color: $gray-color;
+    }
+
+    &__link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: $space-5;
+      font-size: $font-sm;
+      font-weight: $font-semibold;
+      color: $secondary-color;
+
+      &-icon {
+        width: 12px;
+        height: 12px;
+        object-fit: contain;
+
+        filter: brightness(0) saturate(100%) invert(27%) sepia(24%)
+          saturate(4598%) hue-rotate(198deg) brightness(92%) contrast(86%);
+      }
+
+      &:hover {
+        color: $secondary-color;
+        text-decoration: underline;
+      }
+    }
+  }
+}

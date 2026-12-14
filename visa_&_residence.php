@@ -119,10 +119,6 @@
 
 
   <script src="assets/js/main.js"></script>
-  <script type="module" src="assets/js/faq.js"></script>
-  <script type="module" src="assets/js/important-policies.js"></script>
-
-  <script type="module" src="assets/js/data&admission.js"></script>
 
   <script>
     function toggle(btn) {

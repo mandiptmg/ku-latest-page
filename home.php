@@ -106,7 +106,7 @@
                 <strong class="isso-action-tab__title">CONTACT US</strong>
                 <span class="isso-action-tab__subtitle">View Contact Details</span>
               </span>
-                <img src="assets/images/chevron.png" alt="chevron" class="isso-action-tab__icon__chevron " />
+              <img src="assets/images/chevron.png" alt="chevron" class="isso-action-tab__icon__chevron " />
 
             </button>
 
@@ -115,7 +115,7 @@
                 <strong class="isso-action-tab__title">MEET OUR STUDENTS</strong>
                 <span class="isso-action-tab__subtitle">Read student stories</span>
               </span>
-                <img src="assets/images/arrow.png" alt="arrow" class="isso-action-tab__icon" />
+              <img src="assets/images/arrow.png" alt="arrow" class="isso-action-tab__icon" />
 
             </a>
 
@@ -124,14 +124,14 @@
                 <strong class="isso-action-tab__title">KHALIFA UNIVERSITY</strong>
                 <span class="isso-action-tab__subtitle">Discover KU</span>
               </span>
-                <img src="assets/images/arrow.png" alt="arrow" class="isso-action-tab__icon" />
+              <img src="assets/images/arrow.png" alt="arrow" class="isso-action-tab__icon" />
 
             </a>
           </div>
 
           <div class="isso-contact-panel is-open" id="contactDirectoryPanel">
             <div class="isso-contact-grid">
-              <article class="isso-contact-card"> 
+              <article class="isso-contact-card">
                 <img src="./assets/images/isso/visa.png" alt="Visa and Health Insurance" class="isso-contact-card__icon" />
                 <h3 class="isso-contact-card__title">Visa and Health Insurance</h3>
                 <a href="mailto:isso@ku.ac.ae" class="isso-contact-card__link">isso@ku.ac.ae</a>
@@ -228,10 +228,6 @@
 
 
   <script src="assets/js/main.js"></script>
-  <script type="module" src="assets/js/faq.js"></script>
-  <script type="module" src="assets/js/important-policies.js"></script>
-
-  <script type="module" src="assets/js/data&admission.js"></script>
 
   <script>
     function toggle(btn) {
