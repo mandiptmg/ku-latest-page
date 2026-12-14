@@ -356,54 +356,64 @@
             </div>
           </div>
 
+          <!-- Sub-panel: Eligibility -->
           <div
             class="sub-panel"
             role="tabpanel"
-            id="abroad-subpanel-apply"
-            aria-labelledby="abroad-subtab-apply"
-            data-sub-panel="apply"
+            id="abroad-subpanel-eligibility"
+            aria-labelledby="abroad-subtab-eligibility"
+            data-sub-panel="eligibility"
             hidden>
-            <div class="info-block">
-              <h3 class="info-block__title">Application Process</h3>
-              <p class="info-block__desc">
-                Review partner options, confirm course equivalencies with your academic advisor, and submit your application by the deadline.
-              </p>
-            </div>
+            <p class="eligibility-lead">
+              To apply for Study abroad, you must meet the criteria below:
+            </p>
+
+            <ul class="eligibility-list">
+              <li class="eligibility-list__item">
+                <span class="eligibility-list__icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 8l4 4-4 4M8 12h8" />
+                  </svg>
+                </span>
+                <span>Full-time sophomore or junior at the time of application</span>
+              </li>
+
+              <li class="eligibility-list__item">
+                <span class="eligibility-list__icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 8l4 4-4 4M8 12h8" />
+                  </svg>
+                </span>
+                <span>Must not have any academic or non-academic violations/infractions</span>
+              </li>
+
+              <li class="eligibility-list__item">
+                <span class="eligibility-list__icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 8l4 4-4 4M8 12h8" />
+                  </svg>
+                </span>
+                <span>Minimum CGPA of 3.0 or above</span>
+              </li>
+
+              <li class="eligibility-list__item">
+                <span class="eligibility-list__icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 8l4 4-4 4M8 12h8" />
+                  </svg>
+                </span>
+                <span>Minimum IELTS 6.0 or equivalent</span>
+              </li>
+            </ul>
           </div>
 
-          <div
-            class="sub-panel"
-            role="tabpanel"
-            id="abroad-subpanel-pre-arrival"
-            aria-labelledby="abroad-subtab-pre-arrival"
-            data-sub-panel="pre-arrival"
-            hidden>
-            <div class="resource-grid">
-              <a href="#abroad-orientation" class="resource-card">Pre-Departure Orientation</a>
-              <a href="#abroad-visas" class="resource-card">Visas &amp; Travel</a>
-              <a href="#abroad-insurance" class="resource-card">Travel Insurance</a>
-              <a href="#abroad-credits" class="resource-card">Credit Transfer</a>
-            </div>
-          </div>
 
-          <div
-            class="sub-panel"
-            role="tabpanel"
-            id="abroad-subpanel-catalog"
-            aria-labelledby="abroad-subtab-catalog"
-            data-sub-panel="catalog"
-            hidden>
-            <div class="catalog-grid">
-              <a href="#partner-universities" class="catalog-card catalog-card--primary">
-                <span>Partner Universities</span>
-                <span class="catalog-card__icon" aria-hidden="true">→</span>
-              </a>
-              <a href="#exchange-faqs" class="catalog-card catalog-card--dark">
-                <span>Exchange FAQs</span>
-                <span class="catalog-card__icon" aria-hidden="true">→</span>
-              </a>
-            </div>
-          </div>
+
+
         </div>
       </section>
     </div>

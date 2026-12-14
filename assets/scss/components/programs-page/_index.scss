@@ -281,6 +281,8 @@
     }
   }
 
+  // go abroad section
+
   .abroad-lead {
     margin-bottom: $space-5;
     font-size: $font-base;
@@ -345,6 +347,41 @@
         color: $secondary-color;
         text-decoration: underline;
       }
+    }
+  }
+
+  .eligibility-lead {
+    margin-bottom: $space-4;
+    font-size: $font-base;
+    line-height: $line-normal;
+    color: $gray-color;
+  }
+
+  .eligibility-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    &__item {
+      display: flex;
+      align-items: center;
+      gap: $space-3;
+      margin-bottom: $space-3;
+      font-size: $font-base;
+      line-height: $line-normal;
+      color: $gray-color;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+
+    &__icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: $gray-color;
     }
   }
 }
