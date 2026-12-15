@@ -89,7 +89,7 @@
 }
 .visa-page .intro-section .description {
   margin: 0 !important;
-  font-size: 1rem !important;
+  font-size: 0.875rem;
   line-height: 1.75;
   color: rgba(0, 27, 72, 0.7);
   font-weight: 400;
@@ -133,7 +133,7 @@
   display: block;
   font-weight: 700;
   color: #5187cd;
-  font-size: 1rem;
+  font-size: 0.875rem;
 }
 .visa-page .contact-section {
   display: flex;
@@ -251,7 +251,7 @@
 .home-page .isso-intro__text {
   margin: 0;
   color: #666666;
-  font-size: 1rem;
+  font-size: 0.875rem;
   line-height: 1.75;
 }
 .home-page {
@@ -294,13 +294,13 @@
 }
 .home-page .isso-action-tab__title {
   color: #46587b;
-  font-size: 1rem;
+  font-size: 0.875rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 .home-page .isso-action-tab__subtitle {
-  font-size: 1rem;
+  font-size: 0.875rem;
 }
 .home-page .isso-action-tab__icon {
   filter: brightness(0) saturate(100%) invert(81%) sepia(55%) saturate(7144%) hue-rotate(153deg) brightness(95%) contrast(79%);
@@ -471,13 +471,13 @@
 }
 .home-page .isso-service-card__title {
   margin: 0 0 0.75rem;
-  font-size: 1.125rem;
+  font-size: 1rem;
   font-weight: 700;
   line-height: 1.2;
 }
 .home-page .isso-service-card__desc {
   margin: 0 0 28px;
-  font-size: 1rem;
+  font-size: 0.875rem;
   line-height: 1.75;
   max-width: 34rem;
 }
@@ -616,7 +616,7 @@
 .programs-page .sub-tab {
   position: relative;
   padding: 0.5rem 0 0.75rem;
-  font-size: 1rem;
+  font-size: 0.875rem;
   font-weight: 500;
   color: #666666;
   cursor: pointer;
@@ -689,7 +689,7 @@
   margin-top: 28px;
   padding: 1rem 1.25rem;
   text-align: center;
-  font-size: 1rem;
+  font-size: 0.875rem;
   color: #666666;
   background-color: #ffffff;
   border: 1px solid #e5e7eb;
@@ -726,7 +726,7 @@
   min-height: 54px;
   padding: 0.75rem 1rem;
   text-align: center;
-  font-size: 1rem;
+  font-size: 0.875rem;
   font-weight: 500;
   color: #000000;
   background-color: rgba(32, 89, 168, 0.1);
@@ -753,7 +753,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 1rem 1.25rem;
-  font-size: 1rem;
+  font-size: 0.875rem;
   font-weight: 600;
   color: #ffffff;
   border-radius: 0.125rem;
@@ -778,7 +778,7 @@
 }
 .programs-page .abroad-lead {
   margin-bottom: 1.25rem;
-  font-size: 1rem;
+  font-size: 0.875rem;
   line-height: 1.5;
   color: #666666;
 }
@@ -805,12 +805,12 @@
 }
 .programs-page .benefit-card__title {
   margin-bottom: 0.5rem;
-  font-size: 1rem;
+  font-size: 0.875rem;
   font-weight: 700;
   color: #000000;
 }
 .programs-page .benefit-card__desc {
-  font-size: 1rem;
+  font-size: 0.875rem;
   line-height: 1.5;
   color: #666666;
 }
@@ -835,7 +835,7 @@
 }
 .programs-page .eligibility-lead {
   margin-bottom: 1rem;
-  font-size: 1rem;
+  font-size: 0.875rem;
   line-height: 1.5;
   color: #666666;
 }
@@ -849,7 +849,7 @@
   align-items: center;
   gap: 0.75rem;
   margin-bottom: 0.75rem;
-  font-size: 1rem;
+  font-size: 0.875rem;
   line-height: 1.5;
   color: #666666;
 }
@@ -862,6 +862,185 @@
   justify-content: center;
   flex-shrink: 0;
   color: #666666;
+}
+.programs-page .funding-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-bottom: 28px;
+}
+@media (min-width: 45rem) {
+  .programs-page .funding-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+}
+.programs-page .funding-card {
+  padding: 2rem 28px;
+  display: flex;
+  flex-direction: column;
+}
+.programs-page .funding-card--muted {
+  background-color: #ecedf4;
+  color: #333333;
+}
+.programs-page .funding-card--teal {
+  background-color: #1ba7c7;
+  color: #ffffff;
+}
+.programs-page .funding-card__title {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.programs-page .funding-card--muted .programs-page .funding-card__title {
+  color: #000000;
+}
+.programs-page .funding-card--teal .programs-page .funding-card__title {
+  color: #ffffff;
+}
+.programs-page .funding-card__text {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.75;
+}
+.programs-page .funding-card__text--spaced {
+  margin-top: 28px;
+}
+.programs-page .funding-card--muted .programs-page .funding-card__text, .programs-page .funding-card--muted .programs-page .funding-card__subtitle {
+  color: #666666;
+}
+.programs-page .funding-card--teal .programs-page .funding-card__text {
+  color: rgba(255, 255, 255, 0.92);
+}
+.programs-page .funding-card__subtitle {
+  margin: 28px 0 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.programs-page .funding-card__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.programs-page .funding-card__list li {
+  position: relative;
+  padding-left: 1.25rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: #666666;
+}
+.programs-page .funding-card__list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 4px;
+  height: 4px;
+  border-radius: 9999px;
+  background-color: #1ba7c7;
+}
+.programs-page .funding-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.programs-page .funding-footer__note {
+  margin: 0;
+  font-size: 0.875rem;
+  color: #666666;
+  line-height: 1.5;
+}
+.programs-page .funding-footer__contact {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.programs-page .funding-footer__contact-label {
+  color: #2059a8;
+  font-weight: 700;
+  margin-right: 0.25rem;
+}
+.programs-page .funding-footer__email {
+  color: #000000;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.15s ease-in-out;
+}
+.programs-page .funding-footer__email:hover, .programs-page .funding-footer__email:focus-visible {
+  color: #004eaa;
+  text-decoration: underline;
+}
+.programs-page .apply-steps {
+  list-style: none;
+  margin: 0 0 2rem;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+@media (min-width: 33.75rem) {
+  .programs-page .apply-steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 60rem) {
+  .programs-page .apply-steps {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+}
+.programs-page .apply-steps__card {
+  background-color: #ecedf4;
+  color: #333333;
+  padding: 28px 1rem;
+  min-height: 6.5rem;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+.programs-page .apply-documents__title {
+  margin: 0 0 1rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #000000;
+}
+.programs-page .apply-documents__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem 2rem;
+}
+@media (min-width: 45rem) {
+  .programs-page .apply-documents__list {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    grid-template-rows: repeat(5, auto);
+    grid-auto-flow: column;
+  }
+}
+.programs-page .apply-documents__item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.875rem;
+  color: #666666;
+  line-height: 1.5;
+}
+.programs-page .apply-documents__icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #333333;
 }
 
 .button-shape {
@@ -961,7 +1140,7 @@ body {
 }
 
 p {
-  font-size: 1rem !important;
+  font-size: 0.875rem !important;
   line-height: 1.5;
 }
 

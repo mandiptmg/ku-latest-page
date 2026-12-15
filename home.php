@@ -110,7 +110,7 @@
 
             </button>
 
-            <a href="#student-stories" class="isso-action-tab isso-action-tab--muted">
+            <a href="https://www.ku.ac.ae/study-abroad-new/study-abroad-meet-students" class="isso-action-tab isso-action-tab--muted">
               <span class="isso-action-tab__content">
                 <strong class="isso-action-tab__title">MEET OUR STUDENTS</strong>
                 <span class="isso-action-tab__subtitle">Read student stories</span>
@@ -119,7 +119,7 @@
 
             </a>
 
-            <a href="#khalifa-university" class="isso-action-tab isso-action-tab--muted">
+            <a href="https://www.ku.ac.ae/" class="isso-action-tab isso-action-tab--muted">
               <span class="isso-action-tab__content">
                 <strong class="isso-action-tab__title">KHALIFA UNIVERSITY</strong>
                 <span class="isso-action-tab__subtitle">Discover KU</span>
@@ -180,7 +180,7 @@
                 Explore exchange and visiting study opportunities at KU, and study
                 abroad opportunities for KU undergraduate students.
               </p>
-              <a href="#explore-programs" class="isso-btn isso-btn--navy">
+              <a href="./programs.php" class="isso-btn isso-btn--navy">
                 <span>EXPLORE PROGRAMS</span>
                 <img src="assets/images/arrow.png" alt="arrow" class="arrow" />
               </a>
@@ -201,7 +201,7 @@
                 Support with visa and Emirates ID applications, health insurance
                 requests, and immigration compliance.
               </p>
-              <a href="#visa-guidance" class="isso-btn isso-btn--outline-white">
+              <a href="./visa_&_residence.php" class="isso-btn isso-btn--outline-white">
                 <span>VISA AND RESIDENCY GUIDANCE</span>
                 <img src="assets/images/arrow.png" alt="arrow" class="arrow" />
               </a>

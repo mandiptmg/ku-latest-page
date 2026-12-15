@@ -108,7 +108,7 @@
   .sub-tab {
     position: relative;
     padding: $space-2 0 $space-3;
-    font-size: $font-base;
+    font-size: $font-sm;
     font-weight: $font-medium;
     color: $gray-color;
     cursor: pointer;
@@ -191,7 +191,7 @@
     margin-top: $space-6;
     padding: $space-4 $space-5;
     text-align: center;
-    font-size: $font-base;
+    font-size: $font-sm;
     color: $gray-color;
     background-color: $white-color;
     border: 1px solid $gray-lighter;
@@ -227,7 +227,7 @@
     min-height: 54px;
     padding: $space-3 $space-4;
     text-align: center;
-    font-size: $font-base;
+    font-size: $font-sm;
     font-weight: $font-medium;
     color: $black-color;
     background-color: rgba($secondary-color, 0.1);
@@ -253,7 +253,7 @@
     @include flex-center;
     justify-content: space-between;
     padding: $space-4 $space-5;
-    font-size: $font-base;
+    font-size: $font-sm;
     font-weight: $font-semibold;
     color: $white-color;
     border-radius: $radius-xs;
@@ -285,7 +285,7 @@
 
   .abroad-lead {
     margin-bottom: $space-5;
-    font-size: $font-base;
+    font-size: $font-sm;
     line-height: $line-normal;
     color: $gray-color;
   }
@@ -314,13 +314,13 @@
 
     &__title {
       margin-bottom: $space-2;
-      font-size: $font-base;
+      font-size: $font-sm;
       font-weight: $font-bold;
       color: $black-color;
     }
 
     &__desc {
-      font-size: $font-base;
+      font-size: $font-sm;
       line-height: $line-normal;
       color: $gray-color;
     }
@@ -352,7 +352,7 @@
 
   .eligibility-lead {
     margin-bottom: $space-4;
-    font-size: $font-base;
+    font-size: $font-sm;
     line-height: $line-normal;
     color: $gray-color;
   }
@@ -367,7 +367,7 @@
       align-items: center;
       gap: $space-3;
       margin-bottom: $space-3;
-      font-size: $font-base;
+      font-size: $font-sm;
       line-height: $line-normal;
       color: $gray-color;
 
@@ -384,4 +384,215 @@
       color: $gray-color;
     }
   }
+
+  //  SCHOLARSHIP & FUNDING
+
+  .funding-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-4; // 16px
+    margin-bottom: $space-6;
+
+    @include responsive(md) {
+      grid-template-columns: repeat(2, 1fr);
+      gap: $space-5; // 20px
+    }
+  }
+
+  .funding-card {
+    padding: $space-8 $space-6;
+    display: flex;
+    flex-direction: column;
+
+    &--muted {
+      background-color: $bg-muted; // #ecedf4
+      color: $gray-dark;
+    }
+
+    &--teal {
+      background-color: $isso-teal; // #1ba7c7
+      color: $white-color;
+    }
+
+    &__title {
+      margin: 0 0 $space-2;
+      font-size: $font-base;
+      font-weight: $font-bold;
+      line-height: $line-tight;
+    }
+
+    &--muted &__title {
+      color: $black-color;
+    }
+
+    &--teal &__title {
+      color: $white-color;
+    }
+
+    &__text {
+      margin: 0;
+      font-size: $font-lg;
+      line-height: $line-relaxed;
+
+      &--spaced {
+        margin-top: $space-6;
+      }
+    }
+
+    &--muted &__text,
+    &--muted &__subtitle {
+      color: $gray-color;
+    }
+
+    &--teal &__text {
+      color: rgba($white-color, 0.92);
+    }
+
+    &__subtitle {
+      margin: $space-6 0 $space-2;
+      font-size: $font-sm;
+      line-height: $line-normal;
+    }
+
+    &__list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: $space-2;
+
+      li {
+        position: relative;
+        padding-left: $space-5;
+        font-size: $font-sm;
+        line-height: $line-normal;
+        color: $gray-color;
+
+        &::before {
+          content: "";
+          position: absolute;
+          left: 0;
+          top: 0.55em;
+          @include size(4px);
+          border-radius: $radius-full;
+          background-color: $isso-teal;
+        }
+      }
+    }
+  }
+
+  .funding-footer {
+    display: flex;
+    flex-direction: column;
+    gap: $space-5;
+
+    &__note {
+      margin: 0;
+      font-size: $font-sm;
+      color: $gray-color;
+      line-height: $line-normal;
+    }
+
+    &__contact {
+      margin: 0;
+      font-size: $font-sm;
+      line-height: $line-normal;
+    }
+
+    &__contact-label {
+      color: $secondary-color; // #2059a8
+      font-weight: $font-bold;
+      margin-right: $space-1;
+    }
+
+    &__email {
+      color: $black-color;
+      font-weight: $font-bold;
+      text-decoration: none;
+      transition: $transition-fast;
+
+      &:hover,
+      &:focus-visible {
+        color: $primary-color;
+        text-decoration: underline;
+      }
+    }
+  }
+
+
+  //  HOW TO APPLY
+
+.apply-steps {
+  list-style: none;
+  margin: 0 0 $space-8;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-3; // 12px
+
+  @include responsive(sm) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include responsive(lg) {
+    grid-template-columns: repeat(4, 1fr);
+    gap: $space-4; // 16px
+  }
+
+  &__card {
+    background-color: $bg-muted; // #ecedf4
+    color: $gray-dark;
+    padding: $space-6 $space-4;
+    min-height: 6.5rem;
+    @include grid-center;
+    text-align: center;
+    font-size: $font-sm;
+    font-weight: $font-regular;
+    line-height: $line-normal;
+  }
+}
+
+.apply-documents {
+  &__title {
+    margin: 0 0 $space-4;
+    font-size: $font-sm;
+    font-weight: $font-bold;
+    color: $black-color;
+  }
+
+  &__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-3 $space-8;
+
+    // 5 items in the left column, 4 items in the right column on desktop
+    @include responsive(md) {
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      grid-template-rows: repeat(5, auto);
+      grid-auto-flow: column;
+    }
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: $space-3;
+    font-size: $font-sm;
+    color: $gray-color;
+    line-height: $line-normal;
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: $gray-dark;
+  }
+}
+
 }

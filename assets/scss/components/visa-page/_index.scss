@@ -13,7 +13,7 @@
   .intro-section {
     .description {
       margin: 0 !important;
-      font-size: $font-base !important;
+      font-size: $font-sm ;
       line-height: $line-relaxed;
       color: rgba($primary-dark, 0.7);
       font-weight: $font-regular;
@@ -59,13 +59,8 @@
         display: block;
         font-weight: $font-bold;
         color: #5187cd;
-        font-size: $font-base;
-        // @include responsive(md) {
-        //   font-size: $font-base;
-        // }
-        // @include responsive(lg) {
-        //   font-size: $font-lg;
-        // }
+        font-size: $font-sm;
+      
       }
     }
   }

@@ -87,7 +87,7 @@
     &__text {
       margin: $space-0;
       color: $gray-color;
-      font-size: $font-base;
+      font-size: $font-sm;
       line-height: $line-relaxed;
     }
   }
@@ -131,14 +131,14 @@
 
     &__title {
       color: #46587b;
-      font-size: $font-base;
+      font-size: $font-sm;
       font-weight: $font-bold;
       letter-spacing: 0.04em;
       text-transform: uppercase;
     }
 
     &__subtitle {
-      font-size: $font-base;
+      font-size: $font-sm;
     }
 
     &__icon {
@@ -334,14 +334,14 @@
 
     &__title {
       margin: $space-0 0 $space-3;
-      font-size: $font-lg;
+      font-size: $font-base;
       font-weight: $font-bold;
       line-height: $line-tight;
     }
 
     &__desc {
       margin: $space-0 0 $space-6;
-      font-size: $font-base;
+      font-size: $font-sm;
       line-height: $line-relaxed;
       max-width: 34rem;
     }
